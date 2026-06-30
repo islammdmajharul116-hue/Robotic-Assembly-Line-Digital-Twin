@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotic Assembly Line Digital Twin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="sim-stage" aria-label="3D robotic assembly line digital twin">
+      <canvas id="digitalTwin"></canvas>
+      <div class="sim-overlay">
+        <div>
+          <p class="eyebrow">Digital Twin Simulator</p>
+          <h1>Robotic Assembly Line</h1>
+        </div>
+        <button id="toggleSimulation" type="button">Pause</button>
+      </div>
+    </section>
+
+    <aside class="control-panel" aria-label="Simulation controls and performance metrics">
+      <section class="panel-section">
+        <h2>Line Controls</h2>
+        <label>
+          Station A Cycle Time
+          <input id="stationA" type="range" min="8" max="40" value="18">
+          <span id="stationAValue">18 sec</span>
+        </label>
+        <label>
+          Station B Cycle Time
+          <input id="stationB" type="range" min="8" max="40" value="24">
+          <span id="stationBValue">24 sec</span>
+        </label>
+        <label>
+          Station C Cycle Time
+          <input id="stationC" type="range" min="8" max="40" value="14">
+          <span id="stationCValue">14 sec</span>
+        </label>
+        <label>
+          Robot Transfer Time
+          <input id="transferTime" type="range" min="4" max="18" value="8">
+          <span id="transferTimeValue">8 sec</span>
+        </label>
+      </section>
+
+      <section class="metrics-grid" aria-label="Live line metrics">
+        <div class="metric">
+          <span>OEE</span>
+          <strong id="oeeMetric">82.1%</strong>
+        </div>
+        <div class="metric">
+          <span>Bottleneck</span>
+          <strong id="bottleneckMetric">Station B</strong>
+        </div>
+        <div class="metric">
+          <span>Throughput</span>
+          <strong id="throughputMetric">150/hr</strong>
+        </div>
+        <div class="metric">
+          <span>Path Saving</span>
+          <strong id="pathMetric">18.6%</strong>
+        </div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Station Balance</h2>
+        <div id="stationBars" class="station-bars"></div>
+      </section>
+
+      <section class="panel-section">
+        <h2>Optimization Finding</h2>
+        <p id="findingText" class="finding-text"></p>
+      </section>
+    </aside>
+  </main>
+
+  <script async src="https://unpkg.com/es-module-shims@1.10.0/dist/es-module-shims.js"></script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.166.1/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
